@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>W-RADAR 1 · Pack #010</title>
+<style>
+:root {
+  color-scheme: dark light;
+  --bg-light: #f4f6f9;
+  --bg-dark: #0b111a;
+  --card-light: #ffffff;
+  --card-dark: #131b27;
+  --border-light: #b8c2d1;
+  --border-dark: #2c3b50;
+  --text-light: #0f172a;
+  --text-dark: #e6edf7;
+  --muted-light: #475569;
+  --muted-dark: #94a3b8;
+  --accent-light: #0369a1;
+  --accent-dark: #38bdf8;
+  --ok-light: #166534;
+  --ok-dark: #4ade80;
+  --ok-bg-light: #dcfce7;
+  --ok-bg-dark: #102a1d;
+  --warn-light: #92400e;
+  --warn-dark: #fbbf24;
+  --warn-bg-light: #fef3c7;
+  --warn-bg-dark: #2d220a;
+  --bad-light: #991b1b;
+  --bad-dark: #f87171;
+  --bad-bg-light: #fee2e2;
+  --bad-bg-dark: #331618;
+  --bg: var(--bg-dark);
+  --card: var(--card-dark);
+  --border: var(--border-dark);
+  --text: var(--text-dark);
+  --muted: var(--muted-dark);
+  --accent: var(--accent-dark);
+  --ok: var(--ok-dark);
+  --ok-bg: var(--ok-bg-dark);
+  --warn: var(--warn-dark);
+  --warn-bg: var(--warn-bg-dark);
+  --bad: var(--bad-dark);
+  --bad-bg: var(--bad-bg-dark);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: var(--bg-light); --card: var(--card-light); --border: var(--border-light);
+    --text: var(--text-light); --muted: var(--muted-light); --accent: var(--accent-light);
+    --ok: var(--ok-light); --ok-bg: var(--ok-bg-light);
+    --warn: var(--warn-light); --warn-bg: var(--warn-bg-light);
+    --bad: var(--bad-light); --bad-bg: var(--bad-bg-light);
+  }
+}
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --card: light-dark(var(--card-light), var(--card-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+    --ok: light-dark(var(--ok-light), var(--ok-dark));
+    --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+    --warn: light-dark(var(--warn-light), var(--warn-dark));
+    --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+    --bad: light-dark(var(--bad-light), var(--bad-dark));
+    --bad-bg: light-dark(var(--bad-bg-light), var(--bad-bg-dark));
+    scrollbar-color: var(--border) var(--bg);
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+.topbar {
+  display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: baseline;
+}
+h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.02em; }
+h2 { margin: 0 0 10px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.meta-line { color: var(--muted); font-size: 0.85rem; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+}
+.verdict { display: grid; gap: 6px; border-width: 2px; }
+.verdict-title { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.01em; margin: 0; }
+.verdict-ok { border-color: var(--ok); background: var(--ok-bg); }
+.verdict-ok .verdict-title { color: var(--ok); }
+.verdict-warn { border-color: var(--warn); background: var(--warn-bg); }
+.verdict-warn .verdict-title { color: var(--warn); }
+.verdict-bad, .verdict-sell { border-color: var(--bad); background: var(--bad-bg); }
+.verdict-bad .verdict-title, .verdict-sell .verdict-title { color: var(--bad); }
+.verdict-buy { border-color: var(--ok); background: var(--ok-bg); }
+.verdict-buy .verdict-title { color: var(--ok); }
+.verdict-muted { border-color: var(--border); }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+}
+.tag-warn { border-color: var(--warn); color: var(--warn); background: var(--warn-bg); }
+.tag-info { border-color: var(--accent); color: var(--accent); }
+.tag-muted { color: var(--muted); }
+.feed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+.feed-pill {
+  border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+  display: grid; gap: 2px; font-variant-numeric: tabular-nums;
+}
+.feed-name { font-size: 0.72rem; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+.feed-status { font-size: 0.85rem; font-weight: 700; }
+.pill-ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.pill-warn { border-color: var(--warn); background: var(--warn-bg); color: var(--warn); }
+.pill-bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.pill-muted { color: var(--muted); }
+.kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kpi { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
+.kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-value { font-size: 1.08rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.chart-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 820px) { .chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.chart-svg { width: 100%; height: auto; display: block; }
+.chart-bg { fill: var(--bg); stroke: var(--border); stroke-width: 1; }
+.grid-line { stroke: var(--border); stroke-width: 0.6; stroke-dasharray: 3 3; opacity: 0.7; }
+.zero-line { stroke: var(--muted); stroke-width: 1; opacity: 0.8; }
+.ref-line { stroke: var(--warn); stroke-width: 0.9; stroke-dasharray: 4 3; }
+.axis-text { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.bar-spot { fill: var(--accent); }
+.bar-perp { fill: var(--warn); }
+.chart-empty {
+  border: 1px dashed var(--border); border-radius: 8px; padding: 28px 12px;
+  text-align: center; color: var(--muted); font-size: 0.88rem;
+}
+.legend { display: flex; gap: 12px; font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.sw-spot { background: var(--accent); }
+.sw-perp { background: var(--warn); }
+.table-wrapper { overflow: auto; max-inline-size: 100%; max-block-size: min(460px, 75vh); container-type: inline-size; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 700; margin-bottom: 8px; font-size: 0.9rem; color: var(--text); }
+thead th {
+  position: sticky; inset-block-start: 0; z-index: 2;
+  background: var(--bg); color: var(--muted); text-align: right; padding: 8px 10px;
+  border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+thead th:first-child { text-align: left; }
+tbody th {
+  position: sticky; inset-inline-start: 0; z-index: 1;
+  background: var(--card); text-align: left; padding: 8px 10px;
+  border-bottom: 1px solid var(--border); white-space: nowrap; font-weight: 600;
+}
+tbody td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.mini-pill { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); }
+.muted { color: var(--muted); font-size: 0.86rem; margin: 0; }
+.muted-sm { color: var(--muted); font-size: 0.74rem; font-weight: 400; }
+.open-trade { padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; font-size: 0.85rem; }
+footer { color: var(--muted); font-size: 0.78rem; padding-bottom: 20px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+footer a { color: var(--accent); }
+@container (width < 600px) {
+  table.stack, table.stack thead, table.stack tbody, table.stack tr, table.stack th, table.stack td { display: block; }
+  table.stack thead { display: none; }
+  table.stack tr { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+  table.stack tbody th { position: static; background: var(--bg); border-bottom: 1px solid var(--border); }
+  table.stack td { display: flex; justify-content: space-between; text-align: right; }
+  table.stack td::before { content: var(--lbl); color: var(--muted); font-weight: 600; margin-right: 12px; }
+  table.score-tbl td:nth-child(2) { --lbl: "Signals"; }
+  table.score-tbl td:nth-child(3) { --lbl: "Clear targets"; }
+  table.score-tbl td:nth-child(4) { --lbl: "No entry"; }
+  table.score-tbl td:nth-child(5) { --lbl: "Unresolved 12h"; }
+  table.score-tbl td:nth-child(6) { --lbl: "Uncertain"; }
+  table.score-tbl td:nth-child(7) { --lbl: "Est. net"; }
+  table.recent-tbl td:nth-child(2) { --lbl: "Result"; }
+  table.recent-tbl td:nth-child(3) { --lbl: "Close (USDT)"; }
+  table.recent-tbl td:nth-child(4) { --lbl: "15m Move"; }
+  table.recent-tbl td:nth-child(5) { --lbl: "Spot Δ BTC"; }
+  table.recent-tbl td:nth-child(6) { --lbl: "Perp Δ BTC"; }
+  table.recent-tbl td:nth-child(7) { --lbl: "CB Prem bps"; }
+  table.recent-tbl td:nth-child(8) { --lbl: "OI 45m BTC"; }
+  table.recent-tbl td:nth-child(9) { --lbl: "HL 45m BTC"; }
+  table.recent-tbl td:nth-child(10) { --lbl: "Perp Feed"; }
+}
+@media (forced-colors: active) {
+  .card, .feed-pill, .tag, .kpi { border: 1px solid CanvasText; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <div>
+      <h1>W-RADAR 1 · v2.0.1</h1>
+      <div class="meta-line">Pack #010 · PAPER · Telegram on hold · Core BTC excluded</div>
+    </div>
+    <div class="meta-line">
+      Updated: <strong>2026-12-20 07:41:46 UTC | 2026-12-20 15:41:46 SGT</strong>
+    </div>
+  </header>
+
+  <section class="card verdict verdict-ok" aria-label="Latest radar verdict">
+    <p class="verdict-title"><span aria-hidden="true">●</span> NO SETUP</p>
+    <p class="muted" style="color:inherit">All required feeds checked. Neither direction qualified.</p>
+    <div class="meta-line">Closed 15m bar: 2026-12-20 07:30:00 UTC | 2026-12-20 15:30:00 SGT · Check: 2026-12-20 07:41:35 UTC | 2026-12-20 15:41:35 SGT</div>
+    <div class="meta-line">Last complete check: 2026-12-20 07:41:35 UTC | 2026-12-20 15:41:35 SGT · All feeds available (OKX fallback active)</div>
+  </section>
+
+  <section class="card" aria-label="Context tags">
+    <h2>Context Watch (Display Only)</h2>
+    <div class="badges"><span class="tag tag-warn">◆ OKX_FALLBACK</span></div>
+  </section>
+
+  <section class="card" aria-label="Data feed health">
+    <h2>Feed Health (Latest Logged Run)</h2>
+    <div class="feed-grid"><div class="feed-pill pill-ok"><span class="feed-name">BN SPOT</span><span class="feed-status"><span aria-hidden="true">✓</span> HTTP 200 · 734ms</span></div><div class="feed-pill pill-warn"><span class="feed-name">PERP</span><span class="feed-status"><span aria-hidden="true">↻</span> OKX FALLBACK · 609ms</span></div><div class="feed-pill pill-warn"><span class="feed-name">OI</span><span class="feed-status"><span aria-hidden="true">↻</span> OKX FALLBACK · 359ms</span></div><div class="feed-pill pill-ok"><span class="feed-name">CB BTC-USD</span><span class="feed-status"><span aria-hidden="true">✓</span> HTTP 200 · 734ms</span></div><div class="feed-pill pill-ok"><span class="feed-name">CB USDT-USD</span><span class="feed-status"><span aria-hidden="true">✓</span> HTTP 200 · 734ms</span></div><div class="feed-pill pill-ok"><span class="feed-name">HYPERLIQUID</span><span class="feed-status"><span aria-hidden="true">✓</span> HTTP 200 · 672ms</span></div></div>
+  </section>
+
+  <section class="card" aria-label="Latest telemetry snapshot">
+    <h2>Latest Microstructure Snapshot</h2>
+    <div class="kpi-grid"><div class="kpi"><div class="kpi-label">BTC Spot Close</div><div class="kpi-value">46,443.51 USDT</div><div class="kpi-sub">15m move: -0.04%</div></div><div class="kpi"><div class="kpi-label">Spot / Perp Delta</div><div class="kpi-value">-6.0 / -34.6</div><div class="kpi-sub">Ratio: -5.8x · Src: OKX_FALLBACK</div></div><div class="kpi"><div class="kpi-label">Coinbase Premium</div><div class="kpi-value">+1.7 bps</div><div class="kpi-sub">USDT-adj: +7.90 USD</div></div><div class="kpi"><div class="kpi-label">OI 15m / 45m</div><div class="kpi-value">+71 / +38</div><div class="kpi-sub">BTC · Src: OKX_FALLBACK</div></div><div class="kpi"><div class="kpi-label">Hyperliquid 45m OI</div><div class="kpi-value">WARMING_UP</div><div class="kpi-sub">Funding: +0.000013</div></div><div class="kpi"><div class="kpi-label">Red Spot Streak</div><div class="kpi-value">1 bars</div><div class="kpi-sub">Cumul.: -6.0 BTC</div></div><div class="kpi"><div class="kpi-label">45m Spot / Perp</div><div class="kpi-value">-3.2 / -395.5</div><div class="kpi-sub">45m range: 0.48%</div></div><div class="kpi"><div class="kpi-label">Telemetry Coverage</div><div class="kpi-value">2 / 7</div><div class="kpi-sub">Complete · BN 451: 4 · OKX FB: 1</div></div></div>
+  </section>
+
+  <section class="chart-grid" aria-label="Market microstructure charts">
+    <div class="card">
+      <h2>BTC/USDT Spot Close (Last 7 Logged Checks)</h2>
+      <svg viewBox="0 0 640 176" class="chart-svg" role="img" aria-label="BTC/USDT Spot Close"><title>BTC/USDT Spot Close</title><rect x="58" y="16" width="566" height="134" rx="6" class="chart-bg"/><line x1="58" y1="150.0" x2="624" y2="150.0" class="grid-line"/><text x="50" y="154.0" text-anchor="end" class="axis-text">46,343</text><line x1="58" y1="83.0" x2="624" y2="83.0" class="grid-line"/><text x="50" y="87.0" text-anchor="end" class="axis-text">46,861</text><line x1="58" y1="16.0" x2="624" y2="16.0" class="grid-line"/><text x="50" y="20.0" text-anchor="end" class="axis-text">47,379</text><path d="M58.0,38.2 L152.3,29.0 L246.7,95.3 L341.0,66.2 L435.3,50.0 L529.7,90.3 L624.0,137.0" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="58.0" cy="38.2" r="3.4" fill="#38bdf8" class="chart-dot"><title>12-19 21:00: 47,207.56 USDT</title></circle><circle cx="152.3" cy="29.0" r="3.4" fill="#38bdf8" class="chart-dot"><title>12-19 21:15: 47,279.11 USDT</title></circle><circle cx="246.7" cy="95.3" r="3.4" fill="#38bdf8" class="chart-dot"><title>12-20 01:30: 46,766.58 USDT</title></circle><circle cx="341.0" cy="66.2" r="3.4" fill="#38bdf8" class="chart-dot"><title>12-20 04:30: 46,991.25 USDT</title></circle><circle cx="435.3" cy="50.0" r="3.4" fill="#38bdf8" class="chart-dot"><title>12-20 07:30: 47,116.32 USDT</title></circle><circle cx="529.7" cy="90.3" r="3.4" fill="#38bdf8" class="chart-dot"><title>12-20 10:15: 46,804.98 USDT</title></circle><circle cx="624.0" cy="137.0" r="3.4" fill="#38bdf8" class="chart-dot"><title>12-20 15:30: 46,443.51 USDT</title></circle><text x="58" y="169" text-anchor="start" class="axis-text">12-19 21:00</text><text x="624" y="169" text-anchor="end" class="axis-text">12-20 15:30</text></svg>
+    </div>
+    <div class="card">
+      <h2>15m Taker Delta: Spot vs Perp (BTC)</h2>
+      <svg viewBox="0 0 640 176" class="chart-svg" role="img" aria-label="15m Spot vs Perp Taker Delta"><title>15m Spot vs Perp Taker Delta</title><rect x="58" y="16" width="566" height="134" rx="6" class="chart-bg"/><line x1="58" y1="83.0" x2="624" y2="83.0" class="zero-line"/><text x="50" y="20.0" text-anchor="end" class="axis-text">+393</text><text x="50" y="87.0" text-anchor="end" class="axis-text">+0</text><text x="50" y="154.0" text-anchor="end" class="axis-text">-393</text><rect x="79.4" y="80.2" width="18.0" height="2.8" rx="2" class="bar-spot"><title>12-19 21:00 Spot: +16.7 BTC</title></rect><rect x="99.4" y="83.0" width="18.0" height="6.7" rx="2" class="bar-perp"><title>12-19 21:00 Perp: -39.2 BTC</title></rect><rect x="160.3" y="77.6" width="18.0" height="5.4" rx="2" class="bar-spot"><title>12-19 21:15 Spot: +31.5 BTC</title></rect><rect x="180.3" y="24.7" width="18.0" height="58.3" rx="2" class="bar-perp"><title>12-19 21:15 Perp: +342.1 BTC</title></rect><rect x="241.1" y="83.0" width="18.0" height="20.4" rx="2" class="bar-spot"><title>12-20 01:30 Spot: -119.7 BTC</title></rect><rect x="322.0" y="83.0" width="18.0" height="2.0" rx="2" class="bar-spot"><title>12-20 04:30 Spot: -4.1 BTC</title></rect><rect x="402.9" y="83.0" width="18.0" height="3.2" rx="2" class="bar-spot"><title>12-20 07:30 Spot: -18.8 BTC</title></rect><rect x="483.7" y="83.0" width="18.0" height="7.3" rx="2" class="bar-spot"><title>12-20 10:15 Spot: -42.9 BTC</title></rect><rect x="564.6" y="83.0" width="18.0" height="2.0" rx="2" class="bar-spot"><title>12-20 15:30 Spot: -6.0 BTC</title></rect><rect x="584.6" y="83.0" width="18.0" height="5.9" rx="2" class="bar-perp"><title>12-20 15:30 Perp: -34.6 BTC</title></rect><text x="58" y="169" text-anchor="start" class="axis-text">12-19 21:00</text><text x="624" y="169" text-anchor="end" class="axis-text">12-20 15:30</text></svg>
+      <div class="legend"><span><span class="sw sw-spot"></span>Spot Δ</span><span><span class="sw sw-perp"></span>Perp Δ</span></div>
+    </div>
+    <div class="card">
+      <h2>USDT-Adjusted Coinbase Premium (bps)</h2>
+      <svg viewBox="0 0 640 176" class="chart-svg" role="img" aria-label="Coinbase Premium in bps"><title>Coinbase Premium in bps</title><rect x="58" y="16" width="566" height="134" rx="6" class="chart-bg"/><line x1="58" y1="150.0" x2="624" y2="150.0" class="grid-line"/><text x="50" y="154.0" text-anchor="end" class="axis-text">-33.3</text><line x1="58" y1="83.0" x2="624" y2="83.0" class="grid-line"/><text x="50" y="87.0" text-anchor="end" class="axis-text">35.4</text><line x1="58" y1="16.0" x2="624" y2="16.0" class="grid-line"/><text x="50" y="20.0" text-anchor="end" class="axis-text">104</text><line x1="58" y1="117.5" x2="624" y2="117.5" class="zero-line"/><line x1="58" y1="98.0" x2="624" y2="98.0" class="ref-line"/><text x="622" y="95.0" text-anchor="end" class="axis-text">+20</text><line x1="58" y1="137.0" x2="624" y2="137.0" class="ref-line"/><text x="622" y="134.0" text-anchor="end" class="axis-text">-20</text><path d="M58.0,118.4 L152.3,117.3 L246.7,29.0 L341.0,115.6 L435.3,117.1 L529.7,116.6 L624.0,115.9" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="58.0" cy="118.4" r="3.4" fill="#a78bfa" class="chart-dot"><title>12-19 21:00: -0.91 bps</title></circle><circle cx="152.3" cy="117.3" r="3.4" fill="#a78bfa" class="chart-dot"><title>12-19 21:15: 0.18 bps</title></circle><circle cx="246.7" cy="29.0" r="3.4" fill="#a78bfa" class="chart-dot"><title>12-20 01:30: 90.78 bps</title></circle><circle cx="341.0" cy="115.6" r="3.4" fill="#a78bfa" class="chart-dot"><title>12-20 04:30: 1.99 bps</title></circle><circle cx="435.3" cy="117.1" r="3.4" fill="#a78bfa" class="chart-dot"><title>12-20 07:30: 0.42 bps</title></circle><circle cx="529.7" cy="116.6" r="3.4" fill="#a78bfa" class="chart-dot"><title>12-20 10:15: 0.95 bps</title></circle><circle cx="624.0" cy="115.9" r="3.4" fill="#a78bfa" class="chart-dot"><title>12-20 15:30: 1.70 bps</title></circle><text x="58" y="169" text-anchor="start" class="axis-text">12-19 21:00</text><text x="624" y="169" text-anchor="end" class="axis-text">12-20 15:30</text></svg>
+    </div>
+    <div class="card">
+      <h2>Perp Open Interest 45m Change (BTC)</h2>
+      <svg viewBox="0 0 640 176" class="chart-svg" role="img" aria-label="45m Perp OI Change"><title>45m Perp OI Change</title><rect x="58" y="16" width="566" height="134" rx="6" class="chart-bg"/><line x1="58" y1="150.0" x2="624" y2="150.0" class="grid-line"/><text x="50" y="154.0" text-anchor="end" class="axis-text">-17.4</text><line x1="58" y1="83.0" x2="624" y2="83.0" class="grid-line"/><text x="50" y="87.0" text-anchor="end" class="axis-text">72.7</text><line x1="58" y1="16.0" x2="624" y2="16.0" class="grid-line"/><text x="50" y="20.0" text-anchor="end" class="axis-text">163</text><line x1="58" y1="137.0" x2="624" y2="137.0" class="zero-line"/><path d="M58.0,29.0 L152.3,90.4" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="58.0" cy="29.0" r="3.4" fill="#34d399" class="chart-dot"><title>12-19 21:00: 145.36 BTC</title></circle><circle cx="152.3" cy="90.4" r="3.4" fill="#34d399" class="chart-dot"><title>12-19 21:15: 62.75 BTC</title></circle><circle cx="624.0" cy="108.6" r="3.4" fill="#34d399" class="chart-dot"><title>12-20 15:30: 38.26 BTC</title></circle><text x="58" y="169" text-anchor="start" class="axis-text">12-19 21:00</text><text x="624" y="169" text-anchor="end" class="axis-text">12-20 15:30</text></svg>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Paper performance">
+    <h2>Paper Performance After Fees (0.10%/Side)</h2>
+    <p class="muted">No open paper trades.</p>
+    <div tabindex="0" role="region" aria-labelledby="score-cap" class="table-wrapper" style="margin-top:10px">
+      <table class="stack score-tbl">
+        <caption id="score-cap">Cumulative scorecard by direction</caption>
+        <thead>
+          <tr><th>Side</th><th>Signals</th><th>Clear targets</th><th>No entry</th><th>Unresolved 12h</th><th>Uncertain</th><th>Est. net incl. 12h marks</th></tr>
+        </thead>
+        <tbody><tr><th>SELL BTC</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr><tr><th>BUY BTC</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>—</td></tr></tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:8px">Price touches do not confirm fills. Open and uncertain trades are excluded from net totals.</p>
+  </section>
+
+  <section class="card" aria-label="Recent telemetry rows">
+    <h2>Recent Checks (UTC &amp; SGT)</h2>
+    <div tabindex="0" role="region" aria-labelledby="recent-cap" class="table-wrapper">
+      <table class="stack recent-tbl">
+        <caption id="recent-cap">Last 7 logged 15m evaluations</caption>
+        <thead>
+          <tr><th>Bar End</th><th>Result</th><th>Close</th><th>Move</th><th>Spot Δ</th><th>Perp Δ</th><th>CB bps</th><th>OI 45m</th><th>HL 45m</th><th>Perp Feed</th></tr>
+        </thead>
+        <tbody><tr><th>12-20 15:30 SGT<br><span class='muted-sm'>12-20 07:30 UTC</span></th><td>NO_SETUP</td><td>46,443.51</td><td>-0.04%</td><td>-6.0</td><td>-34.6</td><td>+1.7</td><td>+38</td><td>WARMING_UP</td><td><span class='mini-pill pill-warn'><span aria-hidden='true'>↻</span> OKX FALLBACK</span></td></tr><tr><th>12-20 10:15 SGT<br><span class='muted-sm'>12-20 02:15 UTC</span></th><td>NO_SETUP</td><td>46,804.98</td><td>-0.42%</td><td>-42.9</td><td>MISSING</td><td>+0.9</td><td>MISSING</td><td>WARMING_UP</td><td><span class='mini-pill pill-bad'><span aria-hidden='true'>✕</span> HTTP 451</span></td></tr><tr><th>12-20 07:30 SGT<br><span class='muted-sm'>12-19 23:30 UTC</span></th><td>NO_SETUP</td><td>47,116.32</td><td>-0.01%</td><td>-18.8</td><td>MISSING</td><td>+0.4</td><td>MISSING</td><td>WARMING_UP</td><td><span class='mini-pill pill-bad'><span aria-hidden='true'>✕</span> HTTP 451</span></td></tr><tr><th>12-20 04:30 SGT<br><span class='muted-sm'>12-19 20:30 UTC</span></th><td>NO_SETUP</td><td>46,991.25</td><td>+0.14%</td><td>-4.1</td><td>MISSING</td><td>+2.0</td><td>MISSING</td><td>WARMING_UP</td><td><span class='mini-pill pill-bad'><span aria-hidden='true'>✕</span> HTTP 451</span></td></tr><tr><th>12-20 01:30 SGT<br><span class='muted-sm'>12-19 17:30 UTC</span></th><td>NO_SETUP</td><td>46,766.58</td><td>-0.59%</td><td>-119.7</td><td>MISSING</td><td>+90.8</td><td>MISSING</td><td>WARMING_UP</td><td><span class='mini-pill pill-bad'><span aria-hidden='true'>✕</span> HTTP 451</span></td></tr><tr><th>12-19 21:15 SGT<br><span class='muted-sm'>12-19 13:15 UTC</span></th><td>NO_SETUP</td><td>47,279.11</td><td>+0.15%</td><td>+31.5</td><td>+342.1</td><td>+0.2</td><td>+63</td><td>WARMING_UP</td><td><span class='mini-pill pill-ok'><span aria-hidden='true'>✓</span> HTTP 200</span></td></tr><tr><th>12-19 21:00 SGT<br><span class='muted-sm'>12-19 13:00 UTC</span></th><td>NO_SETUP</td><td>47,207.56</td><td>+0.15%</td><td>+16.7</td><td>-39.2</td><td>-0.9</td><td>+145</td><td>WARMING_UP</td><td><span class='mini-pill pill-ok'><span aria-hidden='true'>✓</span> HTTP 200</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span>W-RADAR 1 · Public market data only · No order execution</span>
+    <span>All times pinned to <strong>UTC</strong> and <strong>SGT (UTC+8)</strong></span>
+    <a href="index.md">Markdown verdict (index.md)</a>
+  </footer>
+</main>
+</body>
+</html>
