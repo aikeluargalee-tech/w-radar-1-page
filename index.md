@@ -1,6 +1,6 @@
 # W-RADAR 1 v2.0.1
 
-**Pack #020 · Updated 2026-12-27 04:39:06 SGT**
+**Pack #021 · Updated 2026-12-27 08:05:36 SGT**
 
 Updated shows the refresh time. The pack advances once per new, fully checked candle.
 
@@ -10,17 +10,17 @@ BTC/USDT spot · 15-minute candles · Core BTC excluded
 
 | Latest check | Result |
 |---|---|
-| Check time | 2026-12-27 04:39:06 SGT |
-| Latest closed 15m candle | 2026-12-27 04:30:00 SGT |
+| Check time | 2026-12-27 08:05:36 SGT |
+| Latest closed 15m candle | 2026-12-27 08:00:00 SGT |
 | 🔴 SELL BTC | **No** |
 | 🟢 BUY BTC | **No** |
 | Engine result | `NO_SETUP` |
 
 Delayed paper evaluation · Simulation starts at check time. No live alert.
 
-Previous check · 2026-12-27 00:56:37 SGT · 00:45 SGT candle · `NO_SETUP`
+Previous check · 2026-12-27 04:39:06 SGT · 04:30 SGT candle · `NO_SETUP`
 
-**Last successful monitoring check**  2026-12-26 20:39:06 UTC | 2026-12-27 04:39:06 SGT
+**Last successful monitoring check**  2026-12-27 00:05:36 UTC | 2026-12-27 08:05:36 SGT
 
 All feeds available (OKX fallback active) · Prices aligned to candle close.
 
@@ -46,13 +46,13 @@ Estimates deduct 0.10% per side. Price touches do not confirm fills. Entered tra
 
 | Metric | Value |
 |---|---|
-| Spot close / 15m move | 49,420.87 USDT / +0.06% |
-| Spot / Perp 15m delta | -124.2 / -41.2 BTC (src: OKX_FALLBACK) |
-| CB premium (USDT-adj) | +8.47 USD (+1.7 bps) |
-| OI 15m / 45m (BTC) | -0 / -21 (src: OKX_FALLBACK) |
+| Spot close / 15m move | 49,345.75 USDT / +0.05% |
+| Spot / Perp 15m delta | -7.7 / -60.5 BTC (src: OKX_FALLBACK) |
+| CB premium (USDT-adj) | +1.04 USD (+0.2 bps) |
+| OI 15m / 45m (BTC) | +48 / +55 (src: OKX_FALLBACK) |
 | HL 45m OI (BTC) | WARMING_UP |
-| Red spot streak | 1 bars (-124.2 BTC) |
+| Red spot streak | 1 bars (-7.7 BTC) |
 | Context tags | `OKX_FALLBACK` |
 | Visual dashboard | `docs/index.html` |
 
-<!-- evaluated-end 1798317000000 -->
+<!-- evaluated-end 1798329600000 -->
