@@ -1,6 +1,6 @@
 # W-RADAR 1 v2.0.1
 
-**Pack #025 · Updated 2026-12-28 10:11:49 SGT**
+**Pack #025 · Updated 2026-12-28 12:51:39 SGT**
 
 Updated shows the refresh time. The pack advances once per new, fully checked candle.
 
@@ -10,17 +10,17 @@ BTC/USDT spot · 15-minute candles · Core BTC excluded
 
 | Latest check | Result |
 |---|---|
-| Check time | 2026-12-28 10:11:49 SGT |
-| Latest closed 15m candle | 2026-12-28 10:00:00 SGT |
+| Check time | 2026-12-28 12:51:39 SGT |
+| Latest closed 15m candle | 2026-12-28 12:45:00 SGT |
 | 🔴 SELL BTC | **No** |
 | 🟢 BUY BTC | **No** |
 | Engine result | `OUTSIDE_WEEKEND` |
 
 Preview only · No paper trade or alert is created between candle closes.
 
-Previous check · 2026-12-28 06:14:56 SGT · 06:00 SGT candle · `NO_SETUP`
+Previous check · 2026-12-28 10:11:49 SGT · 10:00 SGT candle · `OUTSIDE_WEEKEND`
 
-**Last successful monitoring check**  2026-12-28 02:11:49 UTC | 2026-12-28 10:11:49 SGT
+**Last successful monitoring check**  2026-12-28 04:51:39 UTC | 2026-12-28 12:51:39 SGT
 
 All feeds available (OKX fallback active) · Prices aligned to candle close.
 
