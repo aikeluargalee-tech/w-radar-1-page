@@ -1,6 +1,6 @@
 # W-RADAR 1 v2.0.1
 
-**Pack #025 · Updated 2026-12-28 21:55:29 SGT**
+**Pack #026 · Updated 2027-01-02 09:47:44 SGT**
 
 Updated shows the refresh time. The pack advances once per new, fully checked candle.
 
@@ -10,17 +10,17 @@ BTC/USDT spot · 15-minute candles · Core BTC excluded
 
 | Latest check | Result |
 |---|---|
-| Check time | 2026-12-28 21:55:29 SGT |
-| Latest closed 15m candle | 2026-12-28 21:45:00 SGT |
+| Check time | 2027-01-02 09:47:44 SGT |
+| Latest closed 15m candle | 2027-01-02 09:45:00 SGT |
 | 🔴 SELL BTC | **No** |
 | 🟢 BUY BTC | **No** |
-| Engine result | `OUTSIDE_WEEKEND` |
+| Engine result | `NO_SETUP` |
 
-Preview only · No paper trade or alert is created between candle closes.
+Delayed paper evaluation · Simulation starts at check time. No live alert.
 
-Previous check · 2026-12-28 12:51:39 SGT · 12:45 SGT candle · `OUTSIDE_WEEKEND`
+Previous check · 2026-12-28 21:55:29 SGT · 21:45 SGT candle · `OUTSIDE_WEEKEND`
 
-**Last successful monitoring check**  2026-12-28 13:55:29 UTC | 2026-12-28 21:55:29 SGT
+**Last successful monitoring check**  2027-01-02 01:47:44 UTC | 2027-01-02 09:47:44 SGT
 
 All feeds available (OKX fallback active) · Prices aligned to candle close.
 
@@ -46,13 +46,13 @@ Estimates deduct 0.10% per side. Price touches do not confirm fills. Entered tra
 
 | Metric | Value |
 |---|---|
-| Spot close / 15m move | 49,658.09 USDT / +0.16% |
-| Spot / Perp 15m delta | -9.0 / +160.8 BTC (src: OKX_FALLBACK) |
-| CB premium (USDT-adj) | +8.44 USD (+1.7 bps) |
-| OI 15m / 45m (BTC) | +22 / -186 (src: OKX_FALLBACK) |
+| Spot close / 15m move | 47,223.58 USDT / +0.19% |
+| Spot / Perp 15m delta | +78.9 / +173.2 BTC (src: OKX_FALLBACK) |
+| CB premium (USDT-adj) | +0.60 USD (+0.1 bps) |
+| OI 15m / 45m (BTC) | +120 / +248 (src: OKX_FALLBACK) |
 | HL 45m OI (BTC) | WARMING_UP |
-| Red spot streak | 3 bars (-128.6 BTC) |
+| Red spot streak | 0 bars (+0.0 BTC) |
 | Context tags | `OKX_FALLBACK` |
 | Visual dashboard | `docs/index.html` |
 
-<!-- evaluated-end 1798408800000 -->
+<!-- evaluated-end 1798854300000 -->
